@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Full-field note WXR import template: copy field-for-field, replace the
+     REPLACE_ placeholders. A minimal item (fewer fields) fails note's importer
+     with a generic error — keep every field in this order. pubDate is RFC2822
+     with a +0000 offset, e.g. Sat, 26 Sep 2026 02:01:10 +0000. -->
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>note import</title>
+  <link>https://note.com/sunnydachs</link>
+  <description>note import</description>
+  <pubDate>Sun, 20 Dec 2026 12:38:46 +0000</pubDate>
+  <language>ja</language>
+  <wp:wxr_version>1.2</wp:wxr_version>
+  <item>
+    <title>ハーネスの種類を 変えても 完成率は 同じだった</title>
+    <link>https://note.com/sunnydachs</link>
+    <pubDate>Sun, 20 Dec 2026 12:38:46 +0000</pubDate>
+    <dc:creator><![CDATA[sunnydachs]]></dc:creator>
+    <category domain="category" nicename="dev"><![CDATA[dev]]></category>
+    <guid isPermaLink="false">note-import-harness-types-note</guid>
+    <description></description>
+    <content:encoded><![CDATA[
+<p>AIエージェントの ハーネス（モデルの回りにある繰り返しの部品）を、3種類に変えて測りました。</p>
+<p>何が動くと思いますか？</p>
+<p>答えははっきりしました。完成率は一つも動きませんでした。動いたのは請求書です。</p>
+<p>同じモデル・同じタスクで、完成1回あたりのトークンは3.2倍違いました。</p>
+<p>測ったコードと生出力は公開しています。</p>
+<p><a href="https://github.com/sunnydachs/harness-type-showdown">https://github.com/sunnydachs/harness-type-showdown</a></p>
+<h2>3種類のハーネスを同じ線で測った</h2>
+<p>前回の記事で、1つのハーネスの内部に5つの差し込み場所を作り、1つずつ外しました。</p>
+<p>その結果、2つの差し込み場所が柱でした。道具の失敗をモデルに返すこと。そして文脈の予算です。</p>
+<p>今回は次の問いです。種類が違う公開ハーネスにも、その柱は存在するのか。</p>
+<p>用意したのは3種類です。</p>
+<ul><li>mini-swe-agent 3.1.0（最小のbashループ型。100行ほど）</li><li>smolagents 1.26.1（モデルがPythonコードで道具を叩く型）</li><li>OpenAI Agents SDK 0.28.0（型付きツールのSDK型）</li></ul>
+<p>固定したのは、モデル（qwen/qwen4-35b-a3b、NIM）、温度0、タスク、道具の中身、そして記録線です。</p>
+<p>タスクは前回記事と同じdigest（95〜105語の要約をpublish）です。</p>
+<p>各ハーネスは、そのままの設定で走らせました。道具の渡し方だけ、それぞれの型に合わせています。</p>
+<pre><code>同じモデル・同じタスク・同じ記録線
+   +-- mini-swe-agent (bash)  --&gt; 3/3 完成 / 29,504 tok
+          +-- smolagents (code)      --&gt; 3/3 完成 / 74,774 tok
+          +-- Agents SDK (typed)     --&gt; 3/3 完成 / 20,033 tok
+          +-- 参照: 素のループ      --&gt; 0/3 (over_budget)</code></pre>
+<h2>完成率は18/18で動かなかった</h2>
+<p>実用3種 × 2タスク × 3回の、18回すべてが完成しました。</p>
+<p>publishedされた語数の全範囲は97〜105語で、一つも外れませんでした。</p>
+<p>予測どおりです。実用ハーネスは皆、2つの柱を持っています。</p>
+<p>道具の失敗はエラーとしてモデルに返ります。履歴は毎回再送されます。</p>
+<p>参照の素のループは0/3でした。3回ともover_budgetです。</p>
+<p>つまり柱が無いと完成しない、という前回の結果は、新しいモデルでも同じになりました。</p>
+<h2>動いたのは請求書</h2>
+<p>完成1回あたりのトークンです。</p>
+<ul><li>mini-swe-agent: 29,504</li><li>Agents SDK: 20,033</li><li>smolagents: 74,774</li></ul>
+<p>実用3種の差は3.2倍です。自作の5スイッチ（9,901）と比べると、最大7.6倍です。</p>
+<p>事前の予測は「1.5〜3倍」だったので、差は予測より広く出ました。</p>
+<p>成功率は一切動かず、請求書だけが動きました。</p>
+<p>&gt; ハーネスの種類を選ぶ前に、請求書の出どころを確認してください。</p>
+<p>12月のHarnessTax論文も同じ方向を報告しています。8モデル×3実用ハーネスで、成功率はほぼ動かずコストが動く、というものです。</p>
+<p>論文は位置づけの引用だけです。この記事の数値の証拠は、すべてこの測定です。</p>
+<h2>差はどこから出るか</h2>
+<p>記録線を見ると、差の主因が見えます。</p>
+<p>1回の呼び出しで送るpromptの最大値です。</p>
+<ul><li>smolagents: 9,098トークン</li><li>mini-swe-agent: 6,065トークン</li><li>Agents SDK: 4,381トークン</li></ul>
+<p>smolagentsは独自の長いsystem promptと、コードの履歴を毎回再送します。</p>
+<p>つまり、道具の呼び方の型よりも、何を毎回再送するかの設計が請求書を決めます。</p>
+<p>これは減らせる部分です。参照の5スイッチが9,901で済んだのは、再送を予算で削っているからです。</p>
+<h2>自分で試す手順と測っていないこと</h2>
+<p>1. 対象を1リポジトリに絞り、バージョンを控える</p>
+<p>2. ハーネスはそのままの設定で走らせ、道具の渡し方だけ合わせる</p>
+<p>3. 全ての呼び出しを記録し、完成1回あたりのトークンで比べる</p>
+<p>4. 成功は機械的に判定する（語数band＋publish1回）</p>
+<p>測っていないことは4つです。</p>
+<p>モデル1つ、タスク1族、n=3、1日分です。</p>
+<p>成功率が動くのは壁が無い時だけ、という話は前回の記事の通りです。</p>
+<p>コードと生出力は公開しています。</p>
+<p><a href="https://github.com/sunnydachs/harness-type-showdown">https://github.com/sunnydachs/harness-type-showdown</a></p>
+<p>※個人開発のOSSのため、動作を保証するものではありません。ご利用は自己責任でお願いします。不具合や改善案はissueで教えてもらえると嬉しいです。</p>
+]]></content:encoded>
+    <excerpt:encoded><![CDATA[]]></excerpt:encoded>
+    <wp:post_id>1</wp:post_id>
+    <wp:post_date>2026-12-20 12:38:46</wp:post_date>
+    <wp:post_date_gmt>2026-12-20 12:38:46</wp:post_date_gmt>
+    <wp:comment_status>open</wp:comment_status>
+    <wp:ping_status>open</wp:ping_status>
+    <wp:post_name>harness-types-note</wp:post_name>
+    <wp:status>publish</wp:status>
+    <wp:post_parent>0</wp:post_parent>
+    <wp:menu_order>0</wp:menu_order>
+    <wp:post_type>post</wp:post_type>
+    <wp:post_password></wp:post_password>
+    <wp:is_sticky>0</wp:is_sticky>
+  </item>
+</channel>
+</rss>
