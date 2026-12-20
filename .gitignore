@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv-*/
+.env
+
+# generated analysis outputs (rebuild with runs/analyze.py from traces/)
+artifacts/
+
+# editor/OS noise
+.local/
+
+# non-experiment traces (initial trials / smoke tests)
+traces/smoke/
+traces/*smoke*
+# the recorder's fallback bucket: a run lands here when its label header is
+# missing, so the records are misfiled, not a run's trace
+traces/llm_calls_unknown.jsonl
+
+# mini sandbox home (config scaffolding, contains user paths)
+outputs/sandbox/*/home/
