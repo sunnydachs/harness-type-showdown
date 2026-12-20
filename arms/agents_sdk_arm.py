@@ -84,7 +84,7 @@ def main():
 
     t0 = time.time()
     try:
-        result = asyncio.run(Runner.run(agent, task_mod.USER_PROMPT, max_turns=task_mod.MAX_TURNS))
+        result = asyncio.run(Runner.run(agent, task_mod.USER_PROMPT))  # native default max_turns
         final = (result.final_output or "").strip()
         outcome_extra = ""
     except Exception as e:  # noqa: BLE001 - record the failure shape as the outcome

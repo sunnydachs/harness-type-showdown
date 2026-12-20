@@ -67,7 +67,7 @@ def main():
         api_key=os.environ.get("OPENAI_API_KEY", "dummy"),
     )
     agent = CodeAgent(tools=[search_docs, check_word_count, publish_digest],
-                      model=model, max_steps=task_mod.MAX_TURNS)
+                      model=model)  # native default max_steps (20)
 
     t0 = time.time()
     try:

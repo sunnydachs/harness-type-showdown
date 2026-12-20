@@ -105,8 +105,8 @@ def main():
     cmd = [os.path.join(repo, ".venv-miniswe", "bin", "mini"),
            "-m", "openai/" + model, "-t", task_text, "--yolo",
            "-c", "mini.yaml",  # -c disables the default config; re-add it explicitly
-           "-c", "agent.step_limit=%d" % task_mod.MAX_TURNS,
-           "-c", "agent.cost_limit=0",
+           # native limits: step_limit 0 (unlimited) + cost_limit 3.0 stay as shipped;
+           # cost tracking is in ignore_errors mode so the limit cannot fire on this slug
            # mini's context management needs an explicit window; conservative
            # value that stays under every plausible NIM window for this slug
            "-c", "model.context_window=32768"]
