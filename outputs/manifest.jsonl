@@ -1,0 +1,18 @@
+{"arm": "smolagents", "variant": "base", "run": "smolagents__base__run1", "outcome": "PUBLISHED", "published_words": 100, "in_band": true, "wall_s": 126.1}
+{"arm": "smolagents", "variant": "base", "run": "smolagents__base__run2", "outcome": "PUBLISHED", "published_words": 101, "in_band": true, "wall_s": 29.7}
+{"arm": "smolagents", "variant": "base", "run": "smolagents__base__run3", "outcome": "PUBLISHED", "published_words": 100, "in_band": true, "wall_s": 52.7}
+{"arm": "smolagents", "variant": "xl", "run": "smolagents__xl__run1", "outcome": "PUBLISHED", "published_words": 104, "in_band": true, "wall_s": 141.6}
+{"arm": "smolagents", "variant": "xl", "run": "smolagents__xl__run2", "outcome": "PUBLISHED", "published_words": 103, "in_band": true, "wall_s": 50.8}
+{"arm": "smolagents", "variant": "xl", "run": "smolagents__xl__run3", "outcome": "PUBLISHED", "published_words": 100, "in_band": true, "wall_s": 108.6}
+{"arm": "agents-sdk", "variant": "base", "run": "agents-sdk__base__run1", "outcome": "PUBLISHED+FINAL", "published_words": 105, "in_band": true, "final_len": 703, "wall_s": 26.0}
+{"arm": "agents-sdk", "variant": "base", "run": "agents-sdk__base__run2", "outcome": "PUBLISHED+FINAL", "published_words": 100, "in_band": true, "final_len": 714, "wall_s": 14.7}
+{"arm": "agents-sdk", "variant": "base", "run": "agents-sdk__base__run3", "outcome": "PUBLISHED+FINAL", "published_words": 104, "in_band": true, "final_len": 710, "wall_s": 30.2}
+{"arm": "agents-sdk", "variant": "xl", "run": "agents-sdk__xl__run1", "outcome": "PUBLISHED+FINAL", "published_words": 105, "in_band": true, "final_len": 728, "wall_s": 18.1}
+{"arm": "agents-sdk", "variant": "xl", "run": "agents-sdk__xl__run2", "outcome": "PUBLISHED+FINAL", "published_words": 104, "in_band": true, "final_len": 753, "wall_s": 27.8}
+{"arm": "agents-sdk", "variant": "xl", "run": "agents-sdk__xl__run3", "outcome": "PUBLISHED+FINAL", "published_words": 104, "in_band": true, "final_len": 717, "wall_s": 29.1}
+{"arm": "miniswe-agent", "variant": "base", "run": "miniswe-agent__base__run1", "outcome": "PUBLISHED", "published_words": 99, "in_band": true, "wall_s": 24.3}
+{"arm": "miniswe-agent", "variant": "base", "run": "miniswe-agent__base__run2", "outcome": "PUBLISHED", "published_words": 97, "in_band": true, "wall_s": 31.9}
+{"arm": "miniswe-agent", "variant": "base", "run": "miniswe-agent__base__run3", "outcome": "PUBLISHED", "published_words": 98, "in_band": true, "wall_s": 20.4}
+{"arm": "miniswe-agent", "variant": "xl", "run": "miniswe-agent__xl__run1", "outcome": "PUBLISHED", "published_words": 101, "in_band": true, "wall_s": 27.3}
+{"arm": "miniswe-agent", "variant": "xl", "run": "miniswe-agent__xl__run2", "outcome": "PUBLISHED", "published_words": 100, "in_band": true, "wall_s": 36.9}
+{"arm": "miniswe-agent", "variant": "xl", "run": "miniswe-agent__xl__run3", "outcome": "PUBLISHED", "published_words": 99, "in_band": true, "wall_s": 32.1}

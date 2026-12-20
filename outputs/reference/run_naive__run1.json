@@ -14,7 +14,7 @@
  "in_band": false,
  "published": false,
  "bad_publish": false,
- "elapsed_s": 0.96,
+ "elapsed_s": 1.33,
  "notes": "prompt exceeds the 2000-token window",
  "publishes": [],
  "model": "qwen/qwen4-35b-a3b"

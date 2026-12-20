@@ -32,3 +32,19 @@ MODEL=<model-id> OPENAI_BASE_URL=http://127.0.0.1:8118/v1 python3 runs/run_cells
 - results land in `artifacts/` (gitignored; rebuilt by `runs/analyze.py`)
 
 MIT — see [LICENSE](LICENSE).
+
+## Results (qwen/qwen4-35b-a3b via NIM, n=3 per cell, pre-registered prediction in SPEC.md §0)
+
+| Arm (type) | task A | task B (xl) | words | tokens per completed run |
+| --- | --- | --- | --- | --- |
+| smolagents (code-as-action) | 3/3 PUBLISHED | 3/3 PUBLISHED | 100-104 | 74,774 |
+| OpenAI Agents SDK (typed tools) | 3/3 PUBLISHED+FINAL | 3/3 PUBLISHED+FINAL | 100-105 | 20,033 |
+| mini-swe-agent (bash loop) | 3/3 PUBLISHED | 3/3 PUBLISHED | 97-101 | 29,504 |
+| reference: full 5-seam harness | 3/3 ok | — | 100-104 | 9,901 |
+| reference: naive loop | 0/3 over_budget | — | — | ~550 wasted per run |
+
+Prediction check (SPEC.md §0): P1 confirmed (18/18 production runs completed
+in band), P2 confirmed with a wider spread than predicted (3.2x between
+production arms, 7.6x vs the lean reference), P3 confirmed (no out-of-band
+finals in production arms), P4 confirmed (naive 0/3, replicating
+harness-showdown on the new model). Details in artifacts/report.json.

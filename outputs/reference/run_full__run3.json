@@ -1,0 +1,27 @@
+{
+ "cell": "full",
+ "run": 3,
+ "status": "ok",
+ "llm_calls": 7,
+ "prompt_tokens": 8897,
+ "completion_tokens": 1132,
+ "total_tokens": 10029,
+ "tool_calls": 7,
+ "tool_errors": 1,
+ "stall_events": 0,
+ "revisions": 0,
+ "final_words": 104,
+ "in_band": true,
+ "published": true,
+ "bad_publish": false,
+ "elapsed_s": 27.63,
+ "notes": "",
+ "publishes": [
+  {
+   "text": "The internal research digest pipeline processes papers through automated stages, each using a language model with a strict context window. The harness manages the conversation loop, enforcing a budget of eight turns per run and three revisions, counting characters over four because tokenisers drift. Tool calls link the model to the document store, which keeps one canonical copy of every indexed page; tool results are appended as messages, never spliced into the prompt. Structured traces record every request and response, with permission gates before side effects and retries around model calls. Verification loops catch outputs outside the ninety-five to one hundred five word band.",
+   "words": 104,
+   "in_band": true
+  }
+ ],
+ "model": "qwen/qwen4-35b-a3b"
+}
